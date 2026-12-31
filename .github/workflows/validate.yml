@@ -28,10 +28,10 @@ jobs:
       - name: Check skills match the canonical source
         run: |
           git clone --depth 1 -q \
-            https://github.com/OperatingSystem-1/mitosis-memory-skills.git /tmp/canonical
+            https://github.com/${{ github.repository_owner }}/mitosis-memory-skills.git /tmp/canonical
           if diff -ruq /tmp/canonical/skills skills; then
             echo "skills/ matches mitosis-memory-skills"
           else
-            echo "::warning::skills/ has drifted from OperatingSystem-1/mitosis-memory-skills."
+            echo "::warning::skills/ has drifted from ${{ github.repository_owner }}/mitosis-memory-skills."
             echo "::warning::Both repos publish the same skills to different marketplaces; reconcile them."
           fi
